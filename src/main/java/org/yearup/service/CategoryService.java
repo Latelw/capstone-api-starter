@@ -1,6 +1,8 @@
 package org.yearup.service;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.yearup.models.Category;
 import org.yearup.repository.CategoryRepository;
 
@@ -16,10 +18,10 @@ public class CategoryService
         this.categoryRepository = categoryRepository;
     }
 
+
     public List<Category> getAllCategories()
-    {
-        // get all categories
-        return null;
+    { // get all categories
+         return categoryRepository.findAll();
     }
 
     public Category getById(int categoryId)

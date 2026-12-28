@@ -47,8 +47,12 @@ public class CategoriesController
     @PreAuthorize("permitAll()")
     public Category getById(@PathVariable int id)
     {
+        Category category = categoryService.getById(id);
+
+        if (category == null)
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         // get the category by id
-        return categoryService.getById(id);
+        return category;
     }
 
     // the url to return all products in category 1 would look like this
@@ -75,17 +79,18 @@ public class CategoriesController
 
     // add annotation to call this method for a PUT (update) action - the url path must include the categoryId
     // add annotation to ensure that only an ADMIN can call this function
-    /*@PutMapping("{id}")
+    @PutMapping("/{categoryId}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public Category updateCategory(@PathVariable int id, @RequestBody Category category)
+    public Category updateCategory(@PathVariable int categoryId, @RequestBody Category category)
     {
+        Category updated = categoryService.update(categoryId, category);
         // update the category by id and return the updated category (200 OK)
-        if (categoryService.getById(id) == null)
+        if (updated == null)
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
 
-        return categoryService.update(id, category);
+        return updated;
 
-    }*/
+    }
 
 
     // add annotation to call this method for a DELETE action - the url path must include the categoryId

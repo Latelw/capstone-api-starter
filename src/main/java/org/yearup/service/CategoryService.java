@@ -4,6 +4,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.yearup.models.Category;
+import org.yearup.models.Product;
 import org.yearup.repository.CategoryRepository;
 
 import java.util.List;
@@ -37,8 +38,15 @@ public class CategoryService
 
     public Category update(int categoryId, Category category)
     {
-        // update category and return the updated category
-        return null;
+
+        Category updated = categoryRepository.findById(categoryId).orElse(null);
+
+        if (updated == null) {
+            return null; }
+
+        updated.setName(category.getName());
+        updated.setDescription(category.getDescription());
+        return categoryRepository.save(updated);
     }
 
     public void delete(int categoryId)

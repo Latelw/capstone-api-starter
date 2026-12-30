@@ -18,6 +18,10 @@ public class ProfileService
     {
         return profileRepository.save(profile);
     }
+    public Profile getProfileById(int userID) {
+        return profileRepository.findById(userID).orElse(null);
+    }
+
     public Profile update(int userId, Profile profile) {
         Profile existing = profileRepository.findById(userId).orElseThrow();
 

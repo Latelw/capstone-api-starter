@@ -27,12 +27,13 @@ public class UserService
         return userRepository.findById(userId).orElse(null);
     }
 
+    //Used to retrieve username after authentification.
     public User getByUserName(String username)
     {
         return userRepository.findByUsername(username);
     }
 
-    public int getIdByUsername(String username)
+        public int getIdByUsername(String username)
     {
         User user = userRepository.findByUsername(username);
         return user != null ? user.getId() : -1;

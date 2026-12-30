@@ -18,7 +18,7 @@ import static org.mockito.Mockito.when;
 
 public class ProductServiceTest {
     @Mock
-   private ProductRepository productRepository;
+    private ProductRepository productRepository;
     private ProductService productService;
 
 
@@ -27,6 +27,7 @@ public class ProductServiceTest {
         //Mock repo used as the dependency for the service.
         productService = new ProductService(productRepository);
     }
+
     @Test
     void search_withoutFilters_returnsAllProducts() {
 
@@ -44,7 +45,6 @@ public class ProductServiceTest {
         when(productRepository.findAll()).thenReturn(List.of(product1, product2));
 
 
-
         //Act
 
         List<Product> actual = productService.search(null, null, null, null);
@@ -54,5 +54,4 @@ public class ProductServiceTest {
         assertEquals(2, actual.size());
 
     }
-
 }

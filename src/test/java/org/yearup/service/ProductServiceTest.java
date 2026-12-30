@@ -39,9 +39,8 @@ public class ProductServiceTest {
         Product product2 = new Product();
         product2.setPrice(new BigDecimal("79.99"));
         product2.setFeatured(false);
-        //One product is set too false to test whether the class is excluding non-featured items when no filters are set.
+        //One product is set to false in order to test whether the class is excluding non-featured items when no filters are set.
         //Test fails if product2 is not returned
-
         when(productRepository.findAll()).thenReturn(List.of(product1, product2));
 
 

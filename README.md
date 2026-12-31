@@ -33,8 +33,15 @@ while other roles are restricted.
      As a [type of user], I want [some goal] so that [some reason].
      Same text as the cards on your GitHub project board. -->
 
-- As a ..., I want ..., so that ...
-- As a ..., I want ..., so that ...
+- As an admin, I want to update product categories so that the website accurately reflects what is available to the customers.
+- As a user, I want to update my existing profile so that changes are saved to my profile.
+- As a user, I want to view my profile so that I can verify the information is correct.
+- As a shopper, I want product filters to return the correct results, so that I can find products that match my needs.
+- As an administrator, I want stock changes to persist when I update a product, so that inventory remains accurate.
+- As a user, I want to retrieve a category by ID, so that I can view its details.
+- As an administrator, I want to create a product category, so that products can be organized in the store.
+- As an admin, I want to delete product categories so that the website accurately reflects what is available to the customers.
+- As a user, I want to see all available products organized by category so I can navigate the site easier.
 
 ## Setup
 
